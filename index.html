@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Timer Down</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel='stylesheet' type='text/css' media='screen' href='main.css'>
+    <script src='main.js'></script>
+</head>
+<body>
+    	<p id="timer"></p>
+
+        <script>
+             const eventDate = new Date(2025,8,6).getTime();
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const timeRemaining = eventDate - now;
+
+            const days = Math.floor(timeRemaining / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeRemaining % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeRemaining % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeRemaining % (1000 * 60)) / 1000);
+
+            document.getElementById('timer').innerHTML = `<strong>Faltam ${days}d ${hours}h ${minutes}m ${seconds}s</strong> para o evento`;
+            if (timeRemaining < 0) {
+                document.getElementById('timer').innerHTML = '<p>O evento ja passou do prazo!</p>';
+                clearInterval(timerInterval);
+                return
+            }
+
+        }
+
+        updateTimer();
+        const timerInterval = setInterval(updateTimer, 1000);
+        </script>
+</body>
+</html>
